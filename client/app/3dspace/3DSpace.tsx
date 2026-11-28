@@ -98,14 +98,18 @@ function Space() {
 }
 
 export default function RoomSpace() {
-  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
-  const isMobileUA = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(
-    navigator.userAgent,
-  );
-  const likelyPhone = isCoarsePointer && isMobileUA;
+  if (typeof window !== "undefined") {
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const isMobileUA = /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(
+      navigator.userAgent,
+    );
+    const likelyPhone = isCoarsePointer && isMobileUA;
 
-  if (likelyPhone) {
-    return <p className="mt-1 ml-1">The 3D space is not available on phones</p>;
+    if (likelyPhone) {
+      return (
+        <p className="mt-1 ml-1">The 3D space is not available on phones</p>
+      );
+    }
   }
 
   return (
