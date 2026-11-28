@@ -1,5 +1,5 @@
 import { defineRoom, defineServer, matchMaker } from "colyseus";
-import { MyRoom } from "./src/rooms/MyRoom.ts";
+import { MyRoom } from "./src/rooms/MyRoom";
 
 const ALLOWED_ORIGINS = [
   "http://localhost:3000",
