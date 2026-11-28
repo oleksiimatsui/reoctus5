@@ -57,6 +57,9 @@ function Space() {
     },
     [room],
   );
+  if (error) {
+    console.log(error);
+  }
 
   if (isConnecting) return <p className="mt-1 ml-1">Connecting...</p>;
   if (error) return <p className="mt-1 ml-1">Error: {error.message}</p>;
