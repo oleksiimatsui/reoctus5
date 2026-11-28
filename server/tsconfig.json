@@ -13,5 +13,5 @@
     "forceConsistentCasingInFileNames": true,
     "useDefineForClassFields": false
   },
-  "include": ["src", "test", "../shared/schema"]
+  "include": ["src", "test"]
 }

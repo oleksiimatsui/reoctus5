@@ -1,5 +1,5 @@
 import { Room, Client, CloseCode } from "colyseus";
-import { MyRoomState, Player } from "../../../shared/schema/MyRoomState.js";
+import { MyRoomState, Player } from "./schema/index.js";
 
 export class MyRoom extends Room<{ state: MyRoomState }> {
   maxClients = 4;
