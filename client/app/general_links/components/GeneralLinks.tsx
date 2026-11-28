@@ -1,5 +1,5 @@
-import YoutubeIcon from "@/client/app/icons/YoutubeIcon";
-import InstagramIcon from "@/client/app/icons/InstagramIcon";
+import YoutubeIcon from "@/app/icons/YoutubeIcon";
+import InstagramIcon from "@/app/icons/InstagramIcon";
 
 const GeneralLinks = () => {
   const info = {

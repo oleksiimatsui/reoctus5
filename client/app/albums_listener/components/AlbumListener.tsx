@@ -1,10 +1,10 @@
 "use client";
 
-import Pause from "@/client/app/icons/PauseIcon";
-import PlayIcon from "@/client/app/icons/PlayIcon";
-import Spotify from "@/client/app/icons/SpotifyIcon";
-import YoutubeMusic from "@/client/app/icons/YoutubeMusicIcon";
-import YoutubeIcon from "@/client/app/icons/YoutubeIcon";
+import Pause from "@/app/icons/PauseIcon";
+import PlayIcon from "@/app/icons/PlayIcon";
+import Spotify from "@/app/icons/SpotifyIcon";
+import YoutubeMusic from "@/app/icons/YoutubeMusicIcon";
+import YoutubeIcon from "@/app/icons/YoutubeIcon";
 import React from "react";
 import { RefObject, useEffect, useRef, useState } from "react";
 import YouTube, { YouTubeEvent, YouTubePlayer } from "react-youtube";

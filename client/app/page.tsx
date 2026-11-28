@@ -1,6 +1,6 @@
 //"use client";
 
-import NotesApp from "@/client/app/notes/components/NotesApp";
+import NotesApp from "@/app/notes/components/NotesApp";
 import AlbumListener from "./albums_listener/components/AlbumListener";
 import GeneralLinks from "./general_links/components/GeneralLinks";
 
