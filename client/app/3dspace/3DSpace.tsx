@@ -15,7 +15,7 @@ import { Position, UserData } from "./types/player_with_id";
 
 const isDevelopmentEnv = process.env.ENV === "dev";
 
-const client = new Client(process.env.COLYSEUS_URL);
+const client = new Client(process.env.NEXT_PUBLIC_COLYSEUS_URL);
 const { RoomProvider, useRoom, useRoomState } = createRoomContext();
 
 function Space() {
