@@ -25,6 +25,27 @@ const server = defineServer({
   rooms: {
     world: defineRoom(MyRoom),
   },
+  express: (app) => {
+    app.use((req, res, next) => {
+      const origin = req.headers.origin || "";
+      if (ALLOWED_ORIGINS.includes(origin)) {
+        res.header("Access-Control-Allow-Origin", origin);
+      }
+      res.header(
+        "Access-Control-Allow-Methods",
+        "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
+      );
+      res.header(
+        "Access-Control-Allow-Headers",
+        "Origin, X-Requested-With, Content-Type, Accept, Authorization",
+      );
+      res.header("Access-Control-Allow-Credentials", "true");
+      if (req.method === "OPTIONS") {
+        return res.sendStatus(204);
+      }
+      next();
+    });
+  },
 });
 
 const port = Number(process.env.PORT) || 2567;
