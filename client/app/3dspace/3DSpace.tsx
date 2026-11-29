@@ -122,7 +122,7 @@ export default function RoomSpace() {
   }
 
   return (
-    <RoomProvider connect={() => client.join("world")}>
+    <RoomProvider connect={() => client.joinOrCreate("world")}>
       <Space></Space>
     </RoomProvider>
   );

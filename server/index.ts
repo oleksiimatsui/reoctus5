@@ -49,10 +49,6 @@ const port = Number(process.env.PORT) || 2567;
 
 async function startServer() {
   await server.listen(port);
-
-  // Create the permanent "world" room once the server is listening
-  const room = await matchMaker.createRoom("world", {});
-  console.log("World room created with ID:", room.roomId);
 }
 
 startServer();
