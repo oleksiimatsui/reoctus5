@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import Floor from "./floor";
 import { Ref, Suspense, useCallback, useEffect, useRef } from "react";
 import { Physics } from "@react-three/rapier";
-import MainPlayer from "./main_player";
+import MainPlayer from "./mainPlayer";
 import Cube from "./cube";
 import Sky from "./sky";
 import { ACESFilmicToneMapping, PCFShadowMap } from "three";
@@ -20,6 +20,8 @@ const { RoomProvider, useRoom, useRoomState } = createRoomContext();
 
 function Space() {
   const exposure = 0.7;
+  const playerHeight = 1.6;
+  const playerWidth = 0.8;
 
   const { room, error, isConnecting } = useRoom();
   const players: readonly UserData[] =
@@ -63,9 +65,6 @@ function Space() {
 
   if (isConnecting) return <p className="mt-1 ml-1">Connecting...</p>;
   if (error) return <p className="mt-1 ml-1">Error: {error.message}</p>;
-  if (players.length == 4)
-    return <p className="mt-1 ml-1">The space already has 4 users in it</p>;
-
   return (
     <div className="relative h-screen w-screen">
       <Canvas
@@ -84,6 +83,8 @@ function Space() {
           <Physics gravity={[0, -9.81, 0]} colliders={false}>
             <Floor></Floor>
             <MainPlayer
+              height={playerHeight}
+              width={playerWidth}
               position={{ x: 0, y: 5, z: 0 }}
               onPositionChange={updatePlayerPosition}
             />
@@ -91,7 +92,12 @@ function Space() {
             <Cube position={[0, 0.5, 0]}></Cube>
 
             {players.map((user) => (
-              <OtherPlayer key={user.id} user={user} />
+              <OtherPlayer
+                height={playerHeight}
+                width={playerWidth}
+                key={user.id}
+                user={user}
+              />
             ))}
           </Physics>
         </Suspense>
@@ -116,7 +122,7 @@ export default function RoomSpace() {
   }
 
   return (
-    <RoomProvider connect={() => client.joinOrCreate("world")}>
+    <RoomProvider connect={() => client.join("world")}>
       <Space></Space>
     </RoomProvider>
   );

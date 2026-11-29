@@ -2,8 +2,9 @@ import { Room, Client, CloseCode } from "colyseus";
 import { MyRoomState, Player } from "./schema/index.js";
 
 export class MyRoom extends Room<{ state: MyRoomState }> {
-  maxClients = 4;
   state = new MyRoomState();
+
+  autoDispose = false; // Keeps the empty room open for incoming players
 
   messages = {
     move: (client: Client, message: { x: number; y: number; z: number }) => {

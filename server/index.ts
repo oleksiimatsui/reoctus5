@@ -1,10 +1,7 @@
 import { defineRoom, defineServer, matchMaker } from "colyseus";
 import { MyRoom } from "./src/rooms/MyRoom.js";
 
-const ALLOWED_ORIGINS = [
-  "http://localhost:3000",
-  "https://reoctus5.vercel.app",
-];
+const ALLOWED_ORIGINS = [process.env.ALLOWED_ORIGINS];
 
 matchMaker.controller.getCorsHeaders = function (headers) {
   const origin = headers.get("origin") || "";
@@ -49,6 +46,13 @@ const server = defineServer({
 });
 
 const port = Number(process.env.PORT) || 2567;
-server.listen(port);
 
-console.log(`Colyseus running on 0.0.0.0:${port}`);
+async function startServer() {
+  await server.listen(port);
+
+  // Create the permanent "world" room once the server is listening
+  const room = await matchMaker.createRoom("world", {});
+  console.log("World room created with ID:", room.roomId);
+}
+
+startServer();

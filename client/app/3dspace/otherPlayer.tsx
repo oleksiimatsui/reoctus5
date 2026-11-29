@@ -8,7 +8,15 @@ import {
 import { Vector3 } from "three";
 import { UserData } from "./types/player_with_id";
 
-export default function OtherPlayer({ user }: { user: UserData }) {
+export default function OtherPlayer({
+  user,
+  height,
+  width,
+}: {
+  user: UserData;
+  height: number;
+  width: number;
+}) {
   const body = useRef<RapierRigidBody>(null);
   const targetPosition = useRef(new Vector3(user.x, user.y, user.z));
   const smoothedPosition = useRef(new Vector3(user.x, user.y, user.z));
@@ -32,9 +40,9 @@ export default function OtherPlayer({ user }: { user: UserData }) {
       position={initialPosition}
       colliders={false}
     >
-      <CapsuleCollider args={[0.6, 0.4]} />
+      <CapsuleCollider args={[height / 2.0, width / 2.0]} />
       <mesh castShadow receiveShadow>
-        <capsuleGeometry args={[0.4, 1.2, 4, 8]} />
+        <capsuleGeometry args={[width / 2.0, height, 4, 8]} />
         <meshStandardMaterial color="orange" />
       </mesh>
     </RigidBody>
