@@ -18,6 +18,7 @@ const server = defineServer({
    * Define your room handlers:
    */
   rooms: {
+    world: defineRoom(MyRoom),
     my_room: defineRoom(MyRoom),
   },
 

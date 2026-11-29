@@ -4,10 +4,6 @@ import { MyRoom } from "./src/rooms/MyRoom.js";
 const ALLOWED_ORIGINS = [
   "http://localhost:3000",
   "https://reoctus5.vercel.app",
-  ...(process.env.ALLOWED_ORIGINS ?? "")
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean),
 ];
 
 matchMaker.controller.getCorsHeaders = function (headers) {
