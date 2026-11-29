@@ -4,8 +4,6 @@ import { MyRoomState, Player } from "./schema/index.js";
 export class MyRoom extends Room<{ state: MyRoomState }> {
   state = new MyRoomState();
 
-  autoDispose = false; // Keeps the empty room open for incoming players
-
   messages = {
     move: (client: Client, message: { x: number; y: number; z: number }) => {
       const player = this.state.players.get(client.sessionId);
