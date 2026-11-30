@@ -69,7 +69,7 @@ function Floor() {
           normalScale={0.4}
           aoMap={aoTexture}
           // roughnessMap={glossinessTexture}
-          roughness={-1}
+          roughness={0.1}
           onBeforeCompile={onBeforeCompile}
         />
       </mesh>

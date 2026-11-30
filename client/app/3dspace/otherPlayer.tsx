@@ -43,7 +43,7 @@ export default function OtherPlayer({
       <CapsuleCollider args={[height / 2.0, width / 2.0]} />
       <mesh castShadow receiveShadow>
         <capsuleGeometry args={[width / 2.0, height, 4, 8]} />
-        <meshStandardMaterial color="orange" />
+        <meshStandardMaterial emissive="orange" />
       </mesh>
     </RigidBody>
   );

@@ -25,7 +25,7 @@ export default function Player({
   onPositionChange,
 }: PlayerProps) {
   const { camera, gl } = useThree();
-
+  const CAMERA_DISTANCE = 0.25;
   const body = useRef<RapierRigidBody>(null);
   const yaw = useRef(0);
   const pitch = useRef(0);
@@ -81,7 +81,7 @@ export default function Player({
       .subVectors(frontVector, sideVector)
       .normalize()
       .multiplyScalar(SPEED)
-      .applyEuler(camera.rotation);
+      .applyEuler(new THREE.Euler(0, yaw.current, 0));
 
     rigidBody.setLinvel(
       { x: direction.x, y: velocity.y, z: direction.z },
@@ -89,11 +89,14 @@ export default function Player({
     );
 
     const currentPosition = rigidBody.translation();
-    camera.position.set(
-      currentPosition.x,
-      currentPosition.y + height / 4,
-      currentPosition.z,
+
+    const cameraPos: Vector3 = new Vector3(
+      currentPosition.x - Math.sin(yaw.current) * CAMERA_DISTANCE,
+      currentPosition.y + height / 2,
+      currentPosition.z - Math.cos(yaw.current) * CAMERA_DISTANCE,
     );
+
+    camera.position.set(cameraPos.x, cameraPos.y, cameraPos.z);
 
     elapsed.current += delta;
     if (elapsed.current < 0.05) return;
@@ -109,7 +112,13 @@ export default function Player({
       mass={1}
       linearDamping={0}
     >
-      <CapsuleCollider args={[height / 2.0, width / 2.0]} />
+      <CapsuleCollider
+        args={[height / 2.0 - CAMERA_DISTANCE, width / 2.0 + CAMERA_DISTANCE]}
+      />
+      <mesh castShadow receiveShadow>
+        <capsuleGeometry args={[width / 2.0, height, 4, 8]} />
+        <meshStandardMaterial emissive="orange" />
+      </mesh>
     </RigidBody>
   );
 }
