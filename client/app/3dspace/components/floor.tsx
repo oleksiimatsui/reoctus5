@@ -66,10 +66,10 @@ function Floor() {
         <meshStandardMaterial
           map={baseColorTexture}
           normalMap={normalMapTexture}
-          normalScale={0.4}
+          normalScale={1}
           aoMap={aoTexture}
           // roughnessMap={glossinessTexture}
-          roughness={0.1}
+          roughness={0}
           onBeforeCompile={onBeforeCompile}
         />
       </mesh>

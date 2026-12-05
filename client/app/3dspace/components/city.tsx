@@ -31,8 +31,13 @@ const City = () => {
   }, [scene]);
 
   return (
-    <RigidBody type="fixed" colliders="trimesh" rotation={[0, -Math.PI / 2, 0]}>
-      <primitive object={clonedScene} position={[0, 0, 0]} />
+    <RigidBody
+      type="fixed"
+      colliders="trimesh"
+      rotation={[0, -Math.PI / 2, 0]}
+      position={[0, 0, 0]}
+    >
+      <primitive object={clonedScene} />
     </RigidBody>
   );
 };

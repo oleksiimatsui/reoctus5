@@ -6,7 +6,7 @@ import {
   RigidBody,
 } from "@react-three/rapier";
 import { Vector3 } from "three";
-import { UserData } from "./types/player_with_id";
+import { UserData } from "../types/player_with_id";
 
 export default function OtherPlayer({
   user,
@@ -42,7 +42,7 @@ export default function OtherPlayer({
     >
       <CapsuleCollider args={[height / 2.0, width / 2.0]} />
       <mesh castShadow receiveShadow>
-        <capsuleGeometry args={[width / 2.0, height, 4, 8]} />
+        <capsuleGeometry args={[width / 2.0, height - width, 4, 8]} />
         <meshStandardMaterial emissive="orange" />
       </mesh>
     </RigidBody>
