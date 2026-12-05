@@ -82,12 +82,12 @@ function Space() {
           <div className="pointer-events-none absolute bottom-0 left-0 p-2">
             {!usedWASD && (
               <div className="rounded-xl  bg-black px-6 py-4 text-center   text-white  ">
-                Use WASD to move
+                Move with WASD
               </div>
             )}
             {!clickedScreen && (
               <div className="rounded-xl  bg-black px-6 py-4 text-center   text-white  ">
-                Click the screen to start rotating
+                Tap anywhere to unlock mouse rotation
               </div>
             )}
           </div>
