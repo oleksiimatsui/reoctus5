@@ -164,8 +164,6 @@ const AlbumListener = () => {
   };
 
   const interval: RefObject<NodeJS.Timeout | null> = useRef(null);
-  const timeOfLastResume = useRef(0);
-  const playedTimeBeforeResume = useRef(0);
 
   const play = async (album: number, song: number) => {
     if (album == albumIndex && song == songIndex) {
@@ -189,13 +187,9 @@ const AlbumListener = () => {
       clearInterval(interval.current);
       interval.current = null;
     }
-    timeOfLastResume.current = Date.now();
-    playedTimeBeforeResume.current = currentTimestamp;
     setCurrentSongDuration(event.target.getDuration() * 1000);
     interval.current = setInterval(() => {
-      const now = Date.now();
-      const timePassed = now - timeOfLastResume.current;
-      setCurrentTimestamp(playedTimeBeforeResume.current + timePassed);
+      setCurrentTimestamp(event.target.getCurrentTime() * 1000);
     }, delay);
   };
 
@@ -206,11 +200,14 @@ const AlbumListener = () => {
     }
   };
 
-  const onPause = (currentTime: number) => {
-    stopTimestampLoop();
-    const elapsed =
-      playedTimeBeforeResume.current + (currentTime - timeOfLastResume.current);
-    setCurrentTimestamp(elapsed);
+  useEffect(() => {
+    return () => {
+      if (interval.current) clearInterval(interval.current);
+    };
+  }, []);
+
+  const onPause = (event: YouTubeEvent) => {
+    setCurrentTimestamp(event.target.getCurrentTime() * 1000);
     setIsPlaying(false);
   };
 
@@ -230,22 +227,19 @@ const AlbumListener = () => {
   };
 
   const sliderClicked = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    const wasPlaying: boolean = isPlaying;
-    if (wasPlaying) {
-      stopTimestampLoop();
-    }
-
     const ref = e.currentTarget as HTMLDivElement;
     const rect = ref.getBoundingClientRect();
-    const relation = (e.clientX - rect.left) / ref.scrollWidth;
+    const relation = Math.min(
+      1,
+      Math.max(0, (e.clientX - rect.left) / rect.width),
+    );
     const timestamp = currentSongDuration * relation;
     setCurrentTimestamp(timestamp);
-    playerRef.current.seekTo(timestamp / 1000, true);
-    if (wasPlaying) resume();
+    playerRef.current?.seekTo(timestamp / 1000, true);
   };
 
   return (
-    <div className="w-full max-w-120 min-w-0">
+    <div className="w-full max-w-120 min-w-0 flex flex-col">
       {currentSong != null && albumIndex != null && (
         <div className="shadow-2xl flex flex-col bg-neutral-950 p-3 rounded-lg mb-2">
           <div className="flex items-center gap-2">
@@ -300,22 +294,25 @@ const AlbumListener = () => {
           </div>
         </div>
       )}
-
-      <YouTube
-        className="hidden"
-        videoId={currentSong?.url}
-        onReady={(event) => onReady(event)}
-        onPlay={(event) => onPlay(event)}
-        onPause={(event) => onPause(Date.now())}
-        onEnd={(event) => startNext()}
-        opts={{
-          playerVars: {
-            controls: 0, // hide YouTube controls
-            autoplay: 1,
-          },
-        }}
-      />
-
+      {currentSong != null && albumIndex != null && (
+        // <div className="w-full min-w-0  ">
+        <YouTube
+          // className="hidden"
+          className="mb-2 mx-auto  w-full"
+          videoId={currentSong?.url}
+          onReady={(event) => onReady(event)}
+          onPlay={(event) => onPlay(event)}
+          onPause={onPause}
+          onEnd={(event) => startNext()}
+          opts={{
+            playerVars: {
+              autoplay: 1,
+            },
+            width: "100%",
+          }}
+        />
+        // </div>
+      )}
       {albums.map((album, albumIndex) => (
         <div className="flex shadow-2xl mb-1" key={album.id}>
           <div className="  flex grow shrink bg-neutral-950 flex-col  rounded-s-lg">
