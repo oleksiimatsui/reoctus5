@@ -5,7 +5,7 @@ import { Ref, Suspense, useCallback, useRef, useState } from "react";
 import { Physics } from "@react-three/rapier";
 import MainPlayer from "./mainPlayer";
 import Sky from "./sky";
-import { NoToneMapping, PCFShadowMap } from "three";
+import { LoadingManager, NoToneMapping, PCFShadowMap } from "three";
 import OtherPlayer from "./otherPlayer";
 import { Client } from "@colyseus/sdk";
 import { createRoomContext } from "@colyseus/react";
@@ -79,14 +79,14 @@ function Space() {
           )}
         </div>
         {canvasLoaded && (
-          <div className="pointer-events-none absolute bottom-0 left-0 p-2">
+          <div className="pointer-events-none absolute bottom-15 left-0 p-2 flex flex-col gap-2 ">
             {!usedWASD && (
-              <div className="rounded-xl  bg-black px-6 py-4 text-center   text-white  ">
+              <div className="rounded-xl  bg-black px-4 py-1 text-center   text-white  ">
                 Move with WASD
               </div>
             )}
             {!clickedScreen && (
-              <div className="rounded-xl  bg-black px-6 py-4 text-center   text-white  ">
+              <div className="rounded-xl  bg-black px-4 py-1 text-center   text-white  ">
                 Tap anywhere to unlock mouse rotation
               </div>
             )}
@@ -94,9 +94,8 @@ function Space() {
         )}
       </div>
 
-      <div className="relative h-screen w-screen">
+      <div className="relative h-screen w-screen bg-black">
         <Canvas
-          onCreated={handleCanvasCreated}
           onClick={handleCanvasClick}
           scene={{ backgroundIntensity: 0.1, environmentIntensity: 0.1 }}
           camera={{ near: 0.003, far: 1000 }}
@@ -122,7 +121,7 @@ function Space() {
               />
               {/* <Cube position={[0.2, 1.5, 0.2]}></Cube>
             <Cube position={[0, 0.5, 0]}></Cube> */}
-              <City></City>
+              <City onLoad={handleCanvasCreated}></City>
 
               {players.map((user) => (
                 <OtherPlayer
