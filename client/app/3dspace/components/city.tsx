@@ -1,20 +1,8 @@
 import { useLoader } from "@react-three/fiber";
 import { RigidBody } from "@react-three/rapier";
-import { memo, useEffect, useMemo } from "react";
-import {
-  Euler,
-  Group,
-  Light,
-  LoadingManager,
-  Mesh,
-  MeshBasicMaterial,
-  MeshStandardMaterial,
-  Quaternion,
-  Vector3,
-} from "three";
+import { memo, useMemo } from "react";
+import { Light, LoadingManager, Mesh, Quaternion, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/Addons.js";
-import Cube from "./cube";
-import TextScreen from "./textScreen";
 import { Text } from "@react-three/drei";
 
 const City = ({ onLoad }: { onLoad: () => void }) => {
@@ -78,7 +66,7 @@ const City = ({ onLoad }: { onLoad: () => void }) => {
           - Interactive doors
           - Interactive books that you can read
           - A music room
-          - Concerts with animated agents 
+          - Animated agents
           
           `}
       </Text>
