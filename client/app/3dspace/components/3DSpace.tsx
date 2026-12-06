@@ -111,7 +111,7 @@ function Space() {
           <Suspense>
             <Sky />
             <Physics gravity={[0, -9.81, 0]} colliders={false}>
-              {/* <Floor></Floor> */}
+              <Floor></Floor>
               <MainPlayer
                 height={playerHeight}
                 width={playerWidth}
